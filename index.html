@@ -370,13 +370,6 @@
         instances.push(c2);
 
         window._tab2CoverageCharts = instances;
-  window.addEventListener('orientationchange', function() {
-    setTimeout(function() {
-      if (window._tab2CoverageCharts) {
-        window._tab2CoverageCharts.forEach(function(c) { c.resize(); });
-      }
-    }, 200);
-  });
         window._tab2CoverageReady = true;
       };
     })();
@@ -952,14 +945,15 @@
           window._tab4ChartInstances.forEach(function(c) { c.resize(); });
         }
       });
-    })
+    })();
+
   window.addEventListener('orientationchange', function() {
     setTimeout(function() {
       if (window._tab4ChartInstances) {
         window._tab4ChartInstances.forEach(function(c) { c.resize(); });
       }
     }, 200);
-  });();
+  });
   </script>
 </div>
 
