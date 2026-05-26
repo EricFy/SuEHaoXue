@@ -1,0 +1,122 @@
+
+  <div class="card">
+    <div class="card-title">知识点覆盖度</div>
+
+    <div class="chart-block">
+      <div class="chart-title">总体覆盖度</div>
+      <div style="display: flex; align-items: center; gap: 48px; flex-wrap: wrap;">
+        <div id="chart-coverage-pie" style="width: 400px; height: 320px;"></div>
+        <div style="flex: 1; min-width: 280px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 17px; color: var(--text-secondary); margin-bottom: 16px;">
+            <thead>
+              <tr style="background: var(--blue); color: #fff;">
+                <th style="padding: 12px 16px; text-align: left; font-weight: 600; border-radius: 8px 0 0 0;">统计项</th>
+                <th style="padding: 12px 16px; text-align: right; font-weight: 600; border-radius: 0 8px 0 0;">数值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #F8FAFC;">
+                <td style="padding: 12px 16px; border-bottom: 1px solid #E2E8F0;">课程大纲知识点总数</td>
+                <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: var(--blue); border-bottom: 1px solid #E2E8F0;">83 个</td>
+              </tr>
+              <tr style="background: #fff;">
+                <td style="padding: 12px 16px; border-bottom: 1px solid #E2E8F0;">伟长真题知识点总数</td>
+                <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: var(--blue); border-bottom: 1px solid #E2E8F0;">192 题</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td style="padding: 12px 16px;">已覆盖题目数</td>
+                <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: var(--blue);">55 题</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size: 18px; color: var(--text-secondary);">
+            <strong style="color: var(--gold);">总体覆盖率：</strong> <span class="stat-number">28.6%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-title">各模块覆盖率</div>
+      <div id="chart-coverage-bar" style="width: 100%; height: 400px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      window._tab2CoverageInit = function() {
+        if (window._tab2CoverageReady) {
+          window._tab2CoverageCharts.forEach(function(c) { c.resize(); });
+          return;
+        }
+
+        var BLUE = '#4D6DB3', GOLD = '#ECC83F', BLUE_DARK = '#3B5A96';
+        var GREEN = '#16A34A', ORANGE = '#F97316', RED = '#EF4444';
+        var GRAY = '#94A3B8';
+        var instances = [];
+
+        // Chart 1: 总体覆盖度饼图
+        var c1 = echarts.init(document.getElementById('chart-coverage-pie'));
+        c1.setOption({
+          tooltip: { trigger: 'item', formatter: '{b}: {c} 题 ({d}%)', textStyle: { fontSize: 14 } },
+          series: [{
+            type: 'pie',
+            radius: ['45%', '75%'],
+            center: ['50%', '50%'],
+            avoidLabelOverlap: false,
+            itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 3 },
+            label: { show: true, fontSize: 16, fontWeight: 'bold', formatter: '{b}\n{d}%' },
+            emphasis: { label: { show: true, fontSize: 18, fontWeight: 'bold' } },
+            data: [
+              { value: 55, name: '已覆盖', itemStyle: { color: BLUE } },
+              { value: 137, name: '未覆盖', itemStyle: { color: GRAY } }
+            ]
+          }]
+        });
+        instances.push(c1);
+
+        // Chart 2: 各模块覆盖率柱状图
+        var c2 = echarts.init(document.getElementById('chart-coverage-bar'));
+        var moduleData = [
+          { name: '几何', value: 56.0 },
+          { name: '行程', value: 38.5 },
+          { name: '数论', value: 27.0 },
+          { name: '计算', value: 21.1 },
+          { name: '应用题', value: 14.8 },
+          { name: '组合', value: 12.5 },
+          { name: '计数', value: 0.0 }
+        ];
+        var barColors = [BLUE, GOLD, GREEN, ORANGE, BLUE_DARK, RED, '#8B5CF6'];
+        c2.setOption({
+          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}: {c}%', textStyle: { fontSize: 14 } },
+          grid: { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true },
+          xAxis: {
+            type: 'category',
+            data: moduleData.map(function(d) { return d.name; }),
+            axisLabel: { fontSize: 15, color: '#4A5568', fontWeight: 500 },
+            axisLine: { lineStyle: { color: '#E2E8F0', width: 2 } },
+            axisTick: { show: false }
+          },
+          yAxis: {
+            type: 'value',
+            max: 100,
+            axisLabel: { fontSize: 14, color: '#4A5568', formatter: '{value}%' },
+            axisLine: { show: false },
+            splitLine: { lineStyle: { color: '#F1F5F9', type: 'dashed' } }
+          },
+          series: [{
+            type: 'bar',
+            data: moduleData.map(function(d, i) {
+              return { value: d.value, itemStyle: { color: barColors[i % barColors.length], borderRadius: [6, 6, 0, 0] } };
+            }),
+            barWidth: '50%',
+            label: { show: true, position: 'top', fontSize: 15, fontWeight: 'bold', color: BLUE, formatter: '{c}%' }
+          }]
+        });
+        instances.push(c2);
+
+        window._tab2CoverageCharts = instances;
+        window._tab2CoverageReady = true;
+      };
+    })();
+  </script>

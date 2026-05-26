@@ -1,0 +1,181 @@
+<div class="sub-content" id="sub-1">
+  <div class="card">
+    <div class="card-title">题型分析</div>
+
+    <div class="chart-block">
+      <div class="chart-title">各模块题目数量统计</div>
+      <div id="chart-module" style="width: 100%; height: 420px;"></div>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-title">难度分布统计</div>
+      <div id="chart-difficulty" style="width: 100%; height: 420px;"></div>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-title">各模块难度分布</div>
+      <div id="chart-cross" style="width: 100%; height: 420px;"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script>
+    (function() {
+      const BLUE = '#4D6DB3';
+      const GOLD = '#ECC83F';
+      const BLUE_DARK = '#3B5A96';
+      const GREEN = '#16A34A';
+      const ORANGE = '#F97316';
+      const PURPLE = '#8B5CF6';
+      const RED = '#EF4444';
+      const CYAN = '#06B6D4';
+
+      function initCharts() {
+        if (window._tab4ChartsReady) {
+          window._tab4ChartInstances.forEach(function(c) { c.resize(); });
+          return;
+        }
+
+        var instances = [];
+
+        // Chart 1: 模块统计柱状图
+        var c1 = echarts.init(document.getElementById('chart-module'));
+        c1.setOption({
+          tooltip: {
+            trigger: 'axis',
+            textStyle: { fontSize: 14 }
+          },
+          grid: { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true },
+          xAxis: {
+            type: 'category',
+            data: ['数论', '几何', '组合', '行程', '应用题', '计算', '计数'],
+            axisLabel: { fontSize: 15, color: '#4A5568', fontWeight: 500 },
+            axisLine: { lineStyle: { color: '#E2E8F0', width: 2 } },
+            axisTick: { show: false }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: { fontSize: 14, color: '#4A5568' },
+            axisLine: { show: false },
+            splitLine: { lineStyle: { color: '#F1F5F9', type: 'dashed' } }
+          },
+          series: [{
+            data: [37, 50, 24, 13, 27, 19, 11],
+            type: 'bar',
+            barWidth: '50%',
+            itemStyle: {
+              color: function(params) {
+                var colors = [BLUE, GOLD, GREEN, ORANGE, PURPLE, RED, CYAN];
+                return colors[params.dataIndex % colors.length];
+              },
+              borderRadius: [6, 6, 0, 0]
+            },
+            label: {
+              show: true,
+              position: 'top',
+              fontSize: 16,
+              fontWeight: 'bold',
+              color: BLUE
+            }
+          }]
+        });
+        instances.push(c1);
+
+        // Chart 2: 难度分布饼图
+        var c2 = echarts.init(document.getElementById('chart-difficulty'));
+        c2.setOption({
+          tooltip: {
+            trigger: 'item',
+            formatter: '{b}: {c} 题 ({d}%)',
+            textStyle: { fontSize: 14 }
+          },
+          legend: {
+            orient: 'vertical',
+            left: 'left',
+            textStyle: { fontSize: 15, color: '#4A5568' },
+            itemWidth: 20,
+            itemHeight: 14
+          },
+          series: [{
+            type: 'pie',
+            radius: ['35%', '65%'],
+            center: ['60%', '50%'],
+            data: [
+              { value: 1, name: '★☆☆☆☆' },
+              { value: 30, name: '★★☆☆☆' },
+              { value: 107, name: '★★★☆☆' },
+              { value: 48, name: '★★★★☆' },
+              { value: 6, name: '★★★★★' }
+            ],
+            itemStyle: {
+              borderRadius: 8,
+              borderColor: '#fff',
+              borderWidth: 3
+            },
+            label: {
+              fontSize: 15,
+              color: '#4A5568',
+              formatter: '{b}\n{c} 题 ({d}%)'
+            },
+            emphasis: {
+              itemStyle: {
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.2)'
+              }
+            },
+            color: [BLUE, GOLD, BLUE_DARK, GREEN, ORANGE]
+          }]
+        });
+        instances.push(c2);
+
+        // Chart 3: 模块难度堆叠柱状图
+        var c3 = echarts.init(document.getElementById('chart-cross'));
+        c3.setOption({
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'shadow' },
+            textStyle: { fontSize: 14 }
+          },
+          legend: {
+            textStyle: { fontSize: 14, color: '#4A5568' },
+            top: 0
+          },
+          grid: { left: '3%', right: '4%', bottom: '3%', top: '12%', containLabel: true },
+          xAxis: {
+            type: 'category',
+            data: ['数论', '几何', '组合', '行程', '应用题', '计算', '计数'],
+            axisLabel: { fontSize: 15, color: '#4A5568', fontWeight: 500 },
+            axisLine: { lineStyle: { color: '#E2E8F0', width: 2 } },
+            axisTick: { show: false }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: { fontSize: 14, color: '#4A5568' },
+            axisLine: { show: false },
+            splitLine: { lineStyle: { color: '#F1F5F9', type: 'dashed' } }
+          },
+          series: [
+            { name: '★☆☆☆☆', type: 'bar', stack: 'total', data: [0, 0, 0, 0, 0, 0, 0], color: BLUE, barWidth: '50%' },
+            { name: '★★☆☆☆', type: 'bar', stack: 'total', data: [5, 7, 3, 0, 6, 5, 0], color: GOLD },
+            { name: '★★★☆☆', type: 'bar', stack: 'total', data: [20, 25, 16, 6, 20, 12, 3], color: BLUE_DARK },
+            { name: '★★★★☆', type: 'bar', stack: 'total', data: [9, 16, 5, 6, 1, 2, 8], color: GREEN },
+            { name: '★★★★★', type: 'bar', stack: 'total', data: [3, 2, 0, 1, 0, 0, 0], color: ORANGE }
+          ]
+        });
+        instances.push(c3);
+
+        window._tab4ChartInstances = instances;
+        window._tab4ChartsReady = true;
+      }
+
+      window._tab4ChartsInit = initCharts;
+
+      window.addEventListener('resize', function() {
+        if (window._tab4ChartInstances) {
+          window._tab4ChartInstances.forEach(function(c) { c.resize(); });
+        }
+      });
+    })();
+  </script>
+</div>

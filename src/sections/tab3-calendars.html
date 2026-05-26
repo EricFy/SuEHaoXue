@@ -1,0 +1,122 @@
+<!-- 期次选择 -->
+<div class="card">
+  <div class="card-title">期次选择</div>
+  <div class="calendar-trio">
+    <!-- 第一期 -->
+    <div class="calendar-box">
+      <div class="cal-header" style="background: var(--blue); color: #fff;">
+        <div>第一期</div>
+        <div style="font-size: 13px; font-weight: 500; letter-spacing: 1px; opacity: 0.9; margin-top: 3px;">7月1日 — 7月17日 · 上5休1</div>
+      </div>
+      <div class="cal-grid" id="cal-phase1"></div>
+    </div>
+    <!-- 第二期 -->
+    <div class="calendar-box">
+      <div class="cal-header" style="background: var(--gold); color: var(--text);">
+        <div>第二期</div>
+        <div style="font-size: 13px; font-weight: 500; letter-spacing: 1px; opacity: 0.85; margin-top: 3px;">7月19日 — 8月4日 · 上5休1</div>
+      </div>
+      <div class="cal-grid" id="cal-phase2"></div>
+    </div>
+    <!-- 第三期 -->
+    <div class="calendar-box">
+      <div class="cal-header" style="background: var(--blue); color: #fff;">
+        <div>第三期</div>
+        <div style="font-size: 13px; font-weight: 500; letter-spacing: 1px; opacity: 0.9; margin-top: 3px;">8月6日 — 8月22日 · 上5休1</div>
+      </div>
+      <div class="cal-grid" id="cal-phase3"></div>
+    </div>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 24px; justify-content: center; font-size: 16px; color: var(--text-secondary);">
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: var(--blue); display: inline-block;"></span>上课日</span>
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: #F3F4F6; border: 1px solid #CBD5E1; display: inline-block;"></span>休息日</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const weekDays = ['一','二','三','四','五','六','日'];
+
+  function genCalendar(containerId, year, month, sessionStart, sessionEnd, restDays, themeColor, nextMonthClassDays) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+
+    // 星期标题
+    weekDays.forEach(function(d) {
+      var th = document.createElement('div');
+      th.className = 'cal-th';
+      th.textContent = d;
+      container.appendChild(th);
+    });
+
+    // 该月1日是周几（0=周日）→ 周一开头（0=周一）
+    var firstDay = new Date(year, month - 1, 1).getDay();
+    var mondayStart = firstDay === 0 ? 6 : firstDay - 1;
+
+    // 上月填充
+    var prevMonthDays = new Date(year, month - 1, 0).getDate();
+    for (var i = mondayStart - 1; i >= 0; i--) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-cell other-month';
+      cell.innerHTML = '<span class="cal-day-num">' + (prevMonthDays - i) + '</span>';
+      container.appendChild(cell);
+    }
+
+    // 当月天数
+    var daysInMonth = new Date(year, month, 0).getDate();
+    for (var d = 1; d <= daysInMonth; d++) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      var isInSession = d >= sessionStart && d <= sessionEnd;
+      var isRest = restDays.indexOf(d) !== -1;
+
+      if (isInSession) {
+        if (isRest) {
+          cell.classList.add('rest-day');
+          cell.setAttribute('data-tooltip', '休息');
+        } else {
+          cell.classList.add('has-class');
+          cell.style.background = themeColor + '18';
+          cell.style.color = themeColor;
+          cell.setAttribute('data-tooltip', '上课');
+        }
+      }
+
+      cell.innerHTML = '<span class="cal-day-num">' + d + '</span>';
+      if (isInSession && !isRest) {
+        cell.innerHTML += '<span class="cal-day-text">上课</span>';
+      } else if (isRest) {
+        cell.innerHTML += '<span class="cal-day-text">休</span>';
+      }
+      container.appendChild(cell);
+    }
+
+    // 下月填充（补足到6行42格，确保跨月日期能显示）
+    var totalCells = mondayStart + daysInMonth;
+    var rows = Math.ceil(totalCells / 7);
+    var targetCells = Math.max(rows * 7, 42);
+    var nextMonthCells = targetCells - totalCells;
+    for (var d2 = 1; d2 <= nextMonthCells; d2++) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-cell other-month';
+      if (nextMonthClassDays && nextMonthClassDays.indexOf(d2) !== -1) {
+        cell.classList.remove('other-month');
+        cell.classList.add('has-class');
+        cell.style.background = themeColor + '18';
+        cell.style.color = themeColor;
+        cell.setAttribute('data-tooltip', '上课');
+        cell.innerHTML = '<span class="cal-day-num">' + d2 + '</span><span class="cal-day-text">上课</span>';
+      } else {
+        cell.innerHTML = '<span class="cal-day-num">' + d2 + '</span>';
+      }
+      container.appendChild(cell);
+    }
+  }
+
+  // 2026年暑假三期
+  genCalendar('cal-phase1', 2026, 7, 1, 17, [6, 12], '#4D6DB3');
+  genCalendar('cal-phase2', 2026, 7, 19, 31, [24, 30], '#ECC83F', [1, 2, 3, 4]);
+  genCalendar('cal-phase3', 2026, 8, 6, 22, [11, 17], '#4D6DB3');
+})();
+</script>

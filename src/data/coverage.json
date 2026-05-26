@@ -1,0 +1,91 @@
+{
+  "overall": {
+    "total": 192,
+    "matched": 55,
+    "unmatched": 137,
+    "rate": 28.6
+  },
+  "modules": [
+    {
+      "module": "组合",
+      "total": 24,
+      "matched": 3,
+      "rate": 12.5
+    },
+    {
+      "module": "数论",
+      "total": 37,
+      "matched": 10,
+      "rate": 27.0
+    },
+    {
+      "module": "几何",
+      "total": 50,
+      "matched": 28,
+      "rate": 56.0
+    },
+    {
+      "module": "行程",
+      "total": 13,
+      "matched": 5,
+      "rate": 38.5
+    },
+    {
+      "module": "应用题",
+      "total": 27,
+      "matched": 4,
+      "rate": 14.8
+    },
+    {
+      "module": "计算",
+      "total": 19,
+      "matched": 4,
+      "rate": 21.1
+    },
+    {
+      "module": "计数",
+      "total": 11,
+      "matched": 0,
+      "rate": 0.0
+    },
+    {
+      "module": "统计",
+      "total": 1,
+      "matched": 1,
+      "rate": 100.0
+    },
+    {
+      "module": "文化",
+      "total": 1,
+      "matched": 0,
+      "rate": 0.0
+    },
+    {
+      "module": "概率",
+      "total": 4,
+      "matched": 0,
+      "rate": 0.0
+    },
+    {
+      "module": "逻辑",
+      "total": 2,
+      "matched": 0,
+      "rate": 0.0
+    },
+    {
+      "module": "代数",
+      "total": 2,
+      "matched": 0,
+      "rate": 0.0
+    },
+    {
+      "module": "物理",
+      "total": 1,
+      "matched": 0,
+      "rate": 0.0
+    }
+  ],
+  "summer_count": 43,
+  "autumn_count": 40,
+  "course_total": 83
+}
